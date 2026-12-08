@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron — Abbott case study · framic.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&amp;family=Space+Grotesk:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F2}
+a{color:#121214}a:hover{color:#C62828}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:500;margin:0}
+p{margin:0}
+.ruler{background-image:repeating-linear-gradient(to bottom,#121214 0,#121214 1px,transparent 1px,transparent 8px),repeating-linear-gradient(to bottom,#121214 0,#121214 1px,transparent 1px,transparent 64px);background-size:6px 100%,14px 100%;background-repeat:repeat-y;background-position:right top,right top;opacity:.28}
+.tag{display:inline-flex;align-items:center;padding:1px 14px 2px;margin:0 2px;border:1px solid currentColor;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:0.82em;line-height:1.5;vertical-align:0.08em;white-space:nowrap}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0}
+.kb{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-radius:14px;font-size:15px;color:#121214;box-shadow:0 10px 30px rgba(18,18,20,0.18);animation:chipIn 9s ease-in-out infinite;opacity:0}
+@keyframes chipIn{0%{opacity:0;transform:translateY(14px)}8%,42%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(-8px)}}
+.js-rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-rv .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.kb,.chip{animation:none;opacity:1}.js-rv .reveal{opacity:1;transform:none;transition:none}}
+.hn-a1{stroke-dasharray:60;stroke-dashoffset:60;animation:hnDraw .8s cubic-bezier(.5,0,.3,1) 3s forwards}
+.hn-a2{stroke-dasharray:30;stroke-dashoffset:30;animation:hnDraw .35s ease-out 3.75s forwards}
+@keyframes hnDraw{to{stroke-dashoffset:0}}
+.hn-pen{transform:translateX(-280px);animation:hnPen 2.4s cubic-bezier(.35,.1,.45,.95) .5s forwards}
+@keyframes hnPen{to{transform:translateX(0)}}
+.hn-ink{fill:rgba(198,40,40,0);stroke:#C62828;stroke-width:.9;stroke-dasharray:420;stroke-dashoffset:420;animation:hnInk 2.6s ease-out .5s forwards,hnFill .6s ease 2.6s forwards}
+@keyframes hnInk{to{stroke-dashoffset:0}}
+@keyframes hnFill{to{fill:#C62828;stroke-width:.3}}
+header.stick{position:sticky;top:0;z-index:60;background:rgba(244,244,242,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 100vmax rgba(244,244,242,.88);clip-path:inset(0 -100vmax)}
+@media (max-width:700px){header.stick nav a:not(:last-child){display:none}header.stick{flex-wrap:nowrap}}
+h1,h2,h3,.vs,[style*="Source Serif"]{font-optical-sizing:none;font-variation-settings:"opsz" 20}
+</style>
+
+</head>
+<body>
+
+<div style="font-family: 'Space Grotesk', sans-serif; color: #121214; background: #F4F4F2; min-height: 100vh; display: flex">
+
+<div class="ruler" aria-hidden="true" style="flex: 0 0 28px; border-right: 1px solid rgba(18,18,20,0.12)"></div>
+
+<div style="flex: 1 1 auto; min-width: 0">
+
+<header class="stick" style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.03em; text-decoration: none">framic<span style="color: #FF3E3E">.</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
+<a href="#story" style="text-decoration: none">Process</a>
+<a href="#work" style="text-decoration: none">Work</a>
+<a href="#contact" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 20px; background: #121214; color: #F4F4F2; border-radius: 999px; text-decoration: none; font-weight: 500">Start a project <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: #FF3E3E; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M3 11 11 3M5 3h6v6"/></svg></span></a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 56px; position: relative">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: #62626A">case/01 — abbott × iron — mobile app — 2025</p>
+<h1 style="position: relative; z-index: 1; margin-top: 24px; font-size: clamp(52px, 8.4vw, 124px); line-height: 0.92; letter-spacing: -0.045em; max-width: 1000px">Every KPI, two taps away<span style="color: #FF3E3E">.</span> <span style="position: relative; white-space: nowrap">Even offline.<span aria-hidden="true" style="position: absolute; left: 28%; top: 100%; margin-top: 6px; display: inline-flex; align-items: flex-start; gap: 6px; font-family: Caveat, cursive; font-size: 30px; font-weight: 500; letter-spacing: 0; line-height: 1; color: #C62828; white-space: nowrap; transform: rotate(-3deg)"><svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="hn-a1" d="M42 36C30 32 14 24 8 5"/><path class="hn-a2" d="M8 5l-2 11M8 5l9 7"/></svg><svg class="hn-text" width="250" height="42" viewBox="0 0 250 42" style="margin-top: 14px; overflow: visible"><defs><linearGradient id="hnFade" x1="0" x2="1" y1="0" y2="0"><stop offset="0.9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="hnMask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="280" height="62"><rect class="hn-pen" x="-10" y="-10" width="280" height="62" fill="url(#hnFade)"/></mask></defs><text class="hn-ink" x="2" y="30" mask="url(#hnMask)" font-family="Caveat, cursive" font-size="30" font-weight="500">no signal, no problem</text></svg></span></span></h1>
+<div style="margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; align-items: start">
+<p style="position: relative; z-index: 1; font-size: 21px; line-height: 2; color: #4A4A50; max-width: 640px; grid-column: span 2">Abbott's <span class="tag" style="color: #C62828">sales reps</span>, <span class="tag" style="color: #B4630E">district managers</span> and <span class="tag" style="color: #2F6FA8">pharmacy teams</span> were answering one question from three different files, often from the car, often with no signal. I led the UX of Iron, an <span class="tag" style="color: #121214">offline-first</span> app that puts their numbers in their pocket. Three months, from the first interview to the final prototype.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; font-size: 15px">
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">role</dt><dd style="margin: 4px 0 0; font-weight: 500">UX Lead</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">time</dt><dd style="margin: 4px 0 0; font-weight: 500">3 months</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">team</dt><dd style="margin: 4px 0 0; font-weight: 500">PM, 2 designers, me</dd></div>
+<div><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">tools</dt><dd style="margin: 4px 0 0; font-weight: 500">Figma, Miro</dd></div>
+<div style="grid-column: span 2"><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">industry</dt><dd style="margin: 4px 0 0; font-weight: 500">Pharma · Sales enablement</dd></div>
+</dl>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 24px">
+<div class="reveal" style="position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 8">
+<img class="kb" src="assets/driving.jpg" alt="A sales rep driving between pharmacy visits" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,20,0) 45%, rgba(18,18,20,0.45) 100%)"></div>
+<p class="chip" style="left: 6%; top: 14%; animation-delay: 0s"><span style="width: 10px; height: 10px; border-radius: 999px; background: #FF3E3E"></span>No signal · still working</p>
+<p class="chip" style="right: 7%; top: 30%; animation-delay: 3s"><span style="font-weight: 500">Region North</span><span style="color: #1E7A3E">↑ 12% this month</span></p>
+<p class="chip" style="left: 18%; bottom: 14%; animation-delay: 6s"><span style="font-weight: 500">2 taps</span><span style="color: #4A4A50">to compare with last month</span></p>
+<p style="position: absolute; right: 24px; bottom: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #F4F4F2">a rep's day, between pharmacies</p>
+</div>
+</section>
+
+<section id="work" style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+<div style="position: relative; background: #121214; border-radius: 24px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 48px; box-sizing: border-box; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(244,244,242,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(244,244,242,0.06) 1px, transparent 1px); background-size: 48px 48px"></div>
+<div style="position: relative; width: 21%; aspect-ratio: 9 / 19.5; background: #F4F4F2; border-radius: 28px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A;  box-sizing: border-box; padding: 0; overflow: hidden"><div role="img" aria-label="Iron home screen: KPI cards for Region North" style="position:relative;width:100%;height:100%"><div style="position:absolute;inset:0;container-type:inline-size;background:#FFFFFF;font-family:'Space Grotesk',sans-serif;color:#121214;text-align:left;overflow:hidden"><div style="padding:6cqw 7cqw 0;display:flex;justify-content:space-between;font-size:4.6cqw;font-weight:500"><span>9:41</span><span>● ● ▮</span></div><div style="padding:5cqw 7cqw 0"><p style="margin:0;font-size:4.2cqw;color:#5A5A60">Hi, Rafael</p><p style="margin:1cqw 0 0;font-size:7.6cqw;font-weight:600;letter-spacing:-.02em">Region North</p>
+<div style="margin-top:4cqw;display:inline-flex;align-items:center;gap:1.6cqw;padding:1.2cqw 3cqw;border-radius:99px;background:#FFF1F0;font-size:3.4cqw;color:#C62828"><span style="width:2cqw;height:2cqw;border-radius:99px;background:#FF3E3E"></span>Offline · synced 2 min ago</div>
+<div style="margin-top:4.5cqw;display:grid;gap:3cqw"><div style="background:#EAF5EE;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Sell-out this month</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#1E7A3E">↑ 12%</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">vs. last month</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:3cqw"><div style="background:#F2F3F6;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Visits</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#121214">18/20</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">this week</p></div><div style="background:#FDECEC;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Stock alerts</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#C62828">3</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">pharmacies</p></div></div>
+<div style="background:#F2F3F6;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Last 6 months</p><div style="margin-top:3cqw;height:22cqw;display:flex;align-items:flex-end;gap:2cqw"><span style="flex:1;height:40%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:55%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:48%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:62%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:58%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:86%;background:#1F4FD8;border-radius:1.2cqw"></span></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;padding:4cqw 9cqw 7cqw;display:flex;justify-content:space-between;border-top:1px solid #ECECEA;background:#fff;font-size:4cqw;color:#8A8A90"><span style="color:#1F4FD8;font-weight:600">Home</span><span>Compare</span><span>Visits</span><span>Me</span></div></div></div></div>
+<div style="position: relative; width: 21%; aspect-ratio: 9 / 19.5; background: #F4F4F2; border-radius: 28px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A;  box-sizing: border-box; transform: translateY(-28px); outline: 1px dashed #FF3E3E; outline-offset: 10px; padding: 0; overflow: hidden"><div role="img" aria-label="Iron compare screen: this month vs last month" style="position:relative;width:100%;height:100%"><div style="position:absolute;inset:0;container-type:inline-size;background:#FFFFFF;font-family:'Space Grotesk',sans-serif;color:#121214;text-align:left;overflow:hidden"><div style="padding:6cqw 7cqw 0;display:flex;justify-content:space-between;font-size:4.6cqw;font-weight:500"><span>9:41</span><span>● ● ▮</span></div><div style="padding:5cqw 7cqw 0"><p style="margin:0;font-size:7.6cqw;font-weight:600;letter-spacing:-.02em">Compare</p>
+<div style="margin-top:4cqw;display:flex;background:#F2F3F6;border-radius:99px;padding:1cqw;font-size:3.6cqw"><span style="flex:1;text-align:center;padding:2cqw;background:#fff;border-radius:99px;font-weight:600">This month</span><span style="flex:1;text-align:center;padding:2cqw;color:#5A5A60">Last month</span></div>
+<div style="margin-top:5cqw;height:36cqw;display:flex;gap:3cqw"><div style="flex:1;display:flex;align-items:flex-end;gap:1cqw;height:100%"><span style="flex:1;height:50%;background:#C9CED6;border-radius:1cqw"></span><span style="flex:1;height:62%;background:#1F4FD8;border-radius:1cqw"></span></div><div style="flex:1;display:flex;align-items:flex-end;gap:1cqw;height:100%"><span style="flex:1;height:70%;background:#C9CED6;border-radius:1cqw"></span><span style="flex:1;height:66%;background:#1F4FD8;border-radius:1cqw"></span></div><div style="flex:1;display:flex;align-items:flex-end;gap:1cqw;height:100%"><span style="flex:1;height:45%;background:#C9CED6;border-radius:1cqw"></span><span style="flex:1;height:58%;background:#1F4FD8;border-radius:1cqw"></span></div><div style="flex:1;display:flex;align-items:flex-end;gap:1cqw;height:100%"><span style="flex:1;height:60%;background:#C9CED6;border-radius:1cqw"></span><span style="flex:1;height:81%;background:#1F4FD8;border-radius:1cqw"></span></div></div>
+<div style="margin-top:2cqw;display:flex;justify-content:space-around;font-size:3.2cqw;color:#8A8A90"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>
+<div style="margin-top:4cqw"><div style="display:flex;justify-content:space-between;padding:3.2cqw 0;border-top:1px solid #ECECEA;font-size:3.9cqw"><span>Pharmacy 214</span><span style="font-weight:600;color:#1E7A3E">↑ 18%</span></div><div style="display:flex;justify-content:space-between;padding:3.2cqw 0;border-top:1px solid #ECECEA;font-size:3.9cqw"><span>Pharmacy 097</span><span style="font-weight:600;color:#1E7A3E">↑ 6%</span></div><div style="display:flex;justify-content:space-between;padding:3.2cqw 0;border-top:1px solid #ECECEA;font-size:3.9cqw"><span>Pharmacy 131</span><span style="font-weight:600;color:#C62828">↓ 4%</span></div><div style="display:flex;justify-content:space-between;padding:3.2cqw 0;border-top:1px solid #ECECEA;font-size:3.9cqw"><span>Pharmacy 058</span><span style="font-weight:600;color:#1E7A3E">↑ 2%</span></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;padding:4cqw 9cqw 7cqw;display:flex;justify-content:space-between;border-top:1px solid #ECECEA;background:#fff;font-size:4cqw;color:#8A8A90"><span style="color:#1F4FD8;font-weight:600">Home</span><span>Compare</span><span>Visits</span><span>Me</span></div></div></div></div>
+<div style="position: relative; width: 21%; aspect-ratio: 9 / 19.5; background: #F4F4F2; border-radius: 28px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A;  box-sizing: border-box; padding: 0; overflow: hidden"><div role="img" aria-label="Iron pharmacy detail screen with sell-out chart" style="position:relative;width:100%;height:100%"><div style="position:absolute;inset:0;container-type:inline-size;background:#FFFFFF;font-family:'Space Grotesk',sans-serif;color:#121214;text-align:left;overflow:hidden"><div style="padding:6cqw 7cqw 0;display:flex;justify-content:space-between;font-size:4.6cqw;font-weight:500"><span>9:41</span><span>● ● ▮</span></div><div style="padding:5cqw 7cqw 0"><p style="margin:0;font-size:4.2cqw;color:#5A5A60">← Region North</p><p style="margin:2cqw 0 0;font-size:7.6cqw;font-weight:600;letter-spacing:-.02em">Pharmacy 214</p>
+<p style="margin:5cqw 0 0;font-size:3.8cqw;color:#5A5A60">Sell-out, November</p><p style="margin:1cqw 0 0;font-size:13cqw;font-weight:600;letter-spacing:-.04em">$48.2k <span style="font-size:5cqw;color:#1E7A3E">↑ 18%</span></p>
+<svg viewBox="0 0 100 50" style="margin-top:4cqw;width:100%;display:block"><path d="M0 42 L14 36 L28 39 L42 28 L56 30 L70 18 L84 20 L100 8" fill="none" stroke="#1F4FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 42 L14 36 L28 39 L42 28 L56 30 L70 18 L84 20 L100 8 L100 50 L0 50Z" fill="#1F4FD8" opacity=".08"/><path d="M0 44 L14 41 L28 43 L42 37 L56 38 L70 33 L84 34 L100 29" fill="none" stroke="#C9CED6" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+<div style="margin-top:4cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw"><div style="background:#F2F3F6;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Visits</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#121214">4/4</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">on plan</p></div><div style="background:#EAF5EE;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Stock</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#1E7A3E">OK</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">no alerts</p></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;padding:4cqw 9cqw 7cqw;display:flex;justify-content:space-between;border-top:1px solid #ECECEA;background:#fff;font-size:4cqw;color:#8A8A90"><span style="color:#1F4FD8;font-weight:600">Home</span><span>Compare</span><span>Visits</span><span>Me</span></div></div></div></div>
+<p style="position: absolute; top: 24px; right: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #FF3E3E">390 × 844</p>
+<p style="position: absolute; bottom: 24px; left: 28px; font-family: Caveat, cursive; font-size: 26px; color: #F4F4F2; transform: rotate(-2deg)">the charts moved home after testing →</p>
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid rgba(18,18,20,0.12)">
+<div style="padding: 28px 24px 28px 0"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">result/01</p><p style="margin-top: 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; letter-spacing: -0.04em; line-height: 1">~40<span style="color: #FF3E3E">%</span></p><p style="margin-top: 10px; color: #4A4A50; font-size: 15px">higher satisfaction in usability tests</p></div>
+<div style="padding: 28px 24px; border-left: 1px solid rgba(18,18,20,0.12)"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">result/02</p><p style="margin-top: 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; letter-spacing: -0.04em; line-height: 1">2 taps</p><p style="margin-top: 10px; color: #4A4A50; font-size: 15px">to compare a region with last month, down from 3 files</p></div>
+<div style="padding: 28px 24px; border-left: 1px solid rgba(18,18,20,0.12)"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">result/03</p><p style="margin-top: 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; letter-spacing: -0.04em; line-height: 1">0</p><p style="margin-top: 10px; color: #4A4A50; font-size: 15px">training needed: understood on first use</p></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 120px 32px">
+<blockquote class="reveal" style="margin: 0; max-width: 960px">
+<p style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -0.03em">"It's amazing to have everything in one place and not depend on Wi‑Fi<span style="color: #FF3E3E">.</span>"</p>
+<footer style="margin-top: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">— Rafael Barrios, medical sales rep, Abbott</footer>
+</blockquote>
+</section>
+
+<section id="story" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 40px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">the process</p>
+<h2 style="margin-top: 16px; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em">From a line to a button<span style="color: #FF3E3E">.</span></h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 64px">
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">01</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">A problem.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">Hundreds of reps, three Excel and Word files per question. The data was there, but trapped, and useless the second the signal dropped.</p></div>
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">02</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">Four constraints.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">100% offline. Four roles that each see different things. Tight budget and a regional demo coming fast. Huge data on a small screen, with no training.</p></div>
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">03</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">Listening.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">A survey of 40+ people, eight in-depth interviews across all four roles, and an affinity diagram. Offline wasn't a bonus. It was the whole problem.</p></div>
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">04</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">One question.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">How might we help Abbott's sales teams get to their key data quickly, clearly, and offline?</p></div>
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">05</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">Eight sketches.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">A remote Crazy 8s, paper navigation sketches, then grayscale wireframes in Figma, iterated every week with the dev team.</p></div>
+<div class="reveal" style="border-top: 1px solid rgba(18,18,20,0.12); padding: 28px 0 36px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A">06</p><h3 style="margin-top: 10px; font-size: 28px; letter-spacing: -0.02em">A system.</h3><p style="margin-top: 12px; font-size: 17px; line-height: 1.85; color: #4A4A50">Reusable components on Material Design: brand blues, green for good KPIs, red for alerts, Roboto, and modular blocks so proximity does the navigating.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 120px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center">
+<div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">the bet</p>
+<h2 style="margin-top: 16px; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em">Taking away what they knew<span style="color: #FF3E3E">.</span></h2>
+<p style="margin-top: 24px; font-size: 18px; line-height: 1.85; color: #4A4A50; max-width: 520px">Everyone lived in Excel-style tables. The safe move was to shrink them onto a phone. I pushed back: no tables at all. KPI cards, color and icons with meaning, charts you judge at a glance, and progressive disclosure.</p>
+</div>
+<div style="position: relative">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div style="aspect-ratio: 3 / 4; background: #E9E9E6; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; text-align: center; padding: 0; overflow: hidden"><img src="assets/before.jpg" alt="Before: working from spreadsheets on a laptop" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="position: relative; aspect-ratio: 3 / 4; background: #FFFFFF; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; text-align: center;  outline: 2px solid #FF3E3E; outline-offset: -2px; padding: 0; overflow: hidden"><div role="img" aria-label="After: KPI cards" style="position:absolute;inset:0"><div style="position:absolute;inset:0;container-type:inline-size;background:#FFFFFF;font-family:'Space Grotesk',sans-serif;color:#121214;text-align:left"><div style="padding:7cqw"><p style="margin:0;font-size:4cqw;color:#5A5A60">Region North · November</p><div style="margin-top:5cqw;display:grid;gap:4cqw"><div style="background:#EAF5EE;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Sell-out</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#1E7A3E">↑ 12%</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">vs. last month</p></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4cqw"><div style="background:#F2F3F6;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Visits</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#121214">18/20</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">this week</p></div><div style="background:#FDECEC;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Alerts</p><p style="margin:1.5cqw 0 0;font-size:8.5cqw;font-weight:600;letter-spacing:-.03em;color:#C62828">3</p><p style="margin:.5cqw 0 0;font-size:3.4cqw;color:#5A5A60">pharmacies</p></div></div><div style="background:#F2F3F6;border-radius:4cqw;padding:4.5cqw"><p style="margin:0;font-size:3.8cqw;color:#5A5A60">Last 6 months</p><div style="margin-top:3cqw;height:24cqw;display:flex;align-items:flex-end;gap:2cqw"><span style="flex:1;height:40%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:55%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:48%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:62%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:58%;background:#C9D4F5;border-radius:1.2cqw"></span><span style="flex:1;height:86%;background:#1F4FD8;border-radius:1.2cqw"></span></div></div></div></div></div></div></div>
+</div>
+<p aria-hidden="true" style="margin-top: 12px; text-align: right; font-family: Caveat, cursive; font-size: 28px; color: #C62828; transform: rotate(-2deg)">readable from the car ↑</p>
+</div>
+</div>
+</section>
+
+<section style="background: #E9E9E6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">designed for four roles</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #F4F4F2; border-radius: 16px; padding: 20px"><div style="aspect-ratio: 4 / 3; background: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; padding: 0; overflow: hidden"><img src="assets/role-reps.jpg" alt="Field sales reps reviewing numbers on a tablet" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><p style="margin-top: 16px; font-weight: 500">Medical sales reps</p><p style="margin-top: 4px; font-size: 15px; color: #4A4A50; line-height: 1.75">On the street, visiting doctors and pharmacies.</p></div>
+<div style="background: #F4F4F2; border-radius: 16px; padding: 20px"><div style="aspect-ratio: 4 / 3; background: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; padding: 0; overflow: hidden"><img src="assets/role-pharmacy.jpg" alt="A pharmacist helping a customer" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><p style="margin-top: 16px; font-weight: 500">Pharmacy execution</p><p style="margin-top: 4px; font-size: 15px; color: #4A4A50; line-height: 1.75">Making it work at the point of sale.</p></div>
+<div style="background: #F4F4F2; border-radius: 16px; padding: 20px"><div style="aspect-ratio: 4 / 3; background: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; padding: 0; overflow: hidden"><img src="assets/role-managers.jpg" alt="Managers reviewing a tablet together" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><p style="margin-top: 16px; font-weight: 500">District managers</p><p style="margin-top: 4px; font-size: 15px; color: #4A4A50; line-height: 1.75">Watching the performance of their zone.</p></div>
+<div style="background: #F4F4F2; border-radius: 16px; padding: 20px"><div style="aspect-ratio: 4 / 3; background: #FFFFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #62626A; padding: 0; overflow: hidden"><img src="assets/role-coord.jpg" alt="A pharmacist stocking a shelf" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><p style="margin-top: 16px; font-weight: 500">Pharmacy coordinators</p><p style="margin-top: 4px; font-size: 15px; color: #4A4A50; line-height: 1.75">Keeping the operation connected.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px">
+<div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">07 — testing</p>
+<h2 style="margin-top: 16px; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Tested before trusted<span style="color: #FF3E3E">.</span></h2>
+<p style="margin-top: 20px; font-size: 17px; line-height: 1.85; color: #4A4A50">Moderated tests with real reps on real tasks. Filters worked but weren't obvious, so we added persistent filter tags. People wanted comparisons without digging, so charts moved to home. Nobody needed onboarding.</p>
+</div>
+<div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #62626A">08 — takeaway</p>
+<h2 style="margin-top: 16px; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Less drawing, more balancing<span style="color: #FF3E3E">.</span></h2>
+<p style="margin-top: 20px; font-size: 17px; line-height: 1.85; color: #4A4A50">The job was balancing three things: useful from the first tap, realistic to build offline, and good for the business. Next time I'd push for a working MVP much earlier, even with fake data.</p>
+<a href="[YOUR FIGMA LINK]" style="margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 1px solid #121214; border-radius: 999px; text-decoration: none; font-weight: 500">View the prototype →</a>
+</div>
+</section>
+
+<section id="contact" style="background: #121214; color: #F4F4F2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 48px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A8A8AE">one person, design and code</p>
+<h2 style="margin-top: 20px; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.045em; max-width: 980px">Take a closer look at your product<span style="color: #FF3E3E">.</span></h2>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:[YOUR EMAIL]" style="display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 6px 0 24px; background: #F4F4F2; color: #121214; border-radius: 999px; text-decoration: none; font-size: 16px; font-weight: 500">Start a project <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 999px; background: #FF3E3E; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M3 11 11 3M5 3h6v6"/></svg></span></a>
+<a href="#top" data-top style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid rgba(244,244,242,0.4); color: #F4F4F2; border-radius: 999px; text-decoration: none; font-size: 16px; font-weight: 500">[Next case study →]</a>
+</div>
+<div style="margin-top: 120px; padding-top: 24px; border-top: 1px solid rgba(244,244,242,0.16); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A8A8AE">
+<span>framic. — Ilian Melo, Product Designer &amp; Engineer</span>
+<span>Bogotá, Colombia</span>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+<script>
+(function(){
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js-rv');
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.15});
+els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>document.querySelectorAll("a[data-top]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"",location.pathname);});});</script>
+</body>
+</html>
